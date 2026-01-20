@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Flow Automation</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Flow Automation</h1>
+    
+    <div class="form-group">
+      <label for="prompt">Prompt (pisahkan dengan baris baru untuk multiple):</label>
+      <textarea id="prompt" rows="6" placeholder="Prompt 1&#10;Prompt 2&#10;Prompt 3"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="delay">Delay antar proses (ms):</label>
+      <input type="number" id="delay" value="1000" min="500" max="5000">
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="checkbox" id="autoDownload" checked>
+        Auto download 2K setelah generate
+      </label>
+    </div>
+
+    <button id="runBtn" class="btn-primary">🚀 Generate Image</button>
+    <button id="downloadBtn" class="btn-secondary">📥 Download 2K Saja</button>
+    
+    <div id="status" class="status"></div>
+    <div id="log" class="log"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow Automation</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">✨</div>
+        <div class="logo-text">
+          <h1>Flow Auto</h1>
+          <span>Image Generator</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="section">
+        <label class="label">
+          <span class="label-text">Prompts</span>
+          <span class="label-hint" id="promptCount">0 prompt</span>
+        </label>
+        <div class="textarea-wrapper">
+          <textarea id="prompt" placeholder="tropical beach with turquoise water&#10;mountain landscape at sunset&#10;futuristic city at night"></textarea>
+        </div>
+      </section>
+
+      <section class="section">
+        <label class="label"><span class="label-text">Pengaturan</span></label>
+        
+        <div class="setting-row">
+          <div class="setting-item compact">
+            <span class="setting-label">Delay</span>
+            <div class="input-group">
+              <input type="number" id="delay" value="800" min="300" max="3000" step="100">
+              <span class="input-suffix">ms</span>
+            </div>
+          </div>
+          <div class="setting-item compact">
+            <span class="setting-label">Images</span>
+            <div class="input-group">
+              <input type="number" id="imageCount" value="2" min="1" max="4" step="1">
+              <span class="input-suffix">pcs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <label class="toggle">
+            <input type="checkbox" id="autoDownload" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Auto download 2K</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="section actions">
+        <button id="runBtn" class="btn btn-primary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <span>Generate</span>
+        </button>
+        <button id="stopBtn" class="btn btn-danger" style="display:none;">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="6" width="12" height="12"></rect>
+          </svg>
+          <span>Stop</span>
+        </button>
+        <button id="downloadBtn" class="btn btn-secondary">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download</span>
+        </button>
+      </section>
+
+      <!-- Progress -->
+      <div id="progress" class="progress" style="display:none;">
+        <div class="progress-header">
+          <span id="progressText">Processing...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="status" class="status"></div>
+
+      <section class="section log-section">
+        <div class="log-header">
+          <span class="label-text">Log</span>
+          <button id="clearLog" class="btn-clear">Clear</button>
+        </div>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+
+    <footer class="footer">v1.2.0 • Optimized</footer>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

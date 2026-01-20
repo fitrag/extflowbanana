@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Convert Icons</title>
+  <style>
+    body { font-family: system-ui; padding: 40px; background: #1a1a1a; color: white; }
+    .icons { display: flex; gap: 30px; flex-wrap: wrap; }
+    .icon-box { text-align: center; }
+    canvas { background: transparent; border-radius: 20%; }
+    h2 { margin-bottom: 20px; }
+    p { color: #888; margin: 10px 0; }
+    .download-btn { 
+      margin-top: 10px; padding: 8px 16px; 
+      background: #8B5CF6; color: white; border: none; 
+      border-radius: 6px; cursor: pointer; 
+    }
+    .download-btn:hover { background: #7C3AED; }
+  </style>
+</head>
+<body>
+  <h2>🎨 Gemini-Style Icons</h2>
+  <p>Right-click and "Save image as" or click download button</p>
+  
+  <div class="icons">
+    <div class="icon-box">
+      <p>16x16</p>
+      <canvas id="c16" width="16" height="16"></canvas>
+      <br><button class="download-btn" onclick="download('c16', 'icon16.png')">Download</button>
+    </div>
+    <div class="icon-box">
+      <p>48x48</p>
+      <canvas id="c48" width="48" height="48"></canvas>
+      <br><button class="download-btn" onclick="download('c48', 'icon48.png')">Download</button>
+    </div>
+    <div class="icon-box">
+      <p>128x128</p>
+      <canvas id="c128" width="128" height="128"></canvas>
+      <br><button class="download-btn" onclick="download('c128', 'icon128.png')">Download</button>
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const s = canvas.width;
+      const scale = s / 128;
+      
+      ctx.clearRect(0, 0, s, s);
+      
+      // Background gradient circle
+      const bgGrad = ctx.createLinearGradient(0, 0, s, s);
+      bgGrad.addColorStop(0, '#8B5CF6');
+      bgGrad.addColorStop(0.5, '#EC4899');
+      bgGrad.addColorStop(1, '#F59E0B');
+      
+      ctx.beginPath();
+      ctx.arc(s/2, s/2, s/2 - 2*scale, 0, Math.PI * 2);
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+      
+      // Inner ring
+      ctx.beginPath();
+      ctx.arc(s/2, s/2, s/2 - 10*scale, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+      ctx.lineWidth = 2 * scale;
+      ctx.stroke();
+      
+      // Sparkle gradient
+      const sparkGrad = ctx.createLinearGradient(0, 0, s, s);
+      sparkGrad.addColorStop(0, '#FFFFFF');
+      sparkGrad.addColorStop(1, '#E0E7FF');
+      
+      // Main 4-point star
+      ctx.beginPath();
+      ctx.moveTo(s/2, s * 0.19);           // top
+      ctx.lineTo(s * 0.53, s * 0.44);      // top-right inner
+      ctx.lineTo(s * 0.78, s/2);           // right
+      ctx.lineTo(s * 0.53, s * 0.56);      // bottom-right inner
+      ctx.lineTo(s/2, s * 0.81);           // bottom
+      ctx.lineTo(s * 0.47, s * 0.56);      // bottom-left inner
+      ctx.lineTo(s * 0.22, s/2);           // left
+      ctx.lineTo(s * 0.47, s * 0.44);      // top-left inner
+      ctx.closePath();
+      
+      // Glow effect
+      ctx.shadowColor = 'rgba(255,255,255,0.8)';
+      ctx.shadowBlur = 8 * scale;
+      ctx.fillStyle = sparkGrad;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      
+     
+ // Small accent dots
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.beginPath();
+      ctx.arc(s * 0.66, s * 0.31, 3 * scale, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.beginPath();
+      ctx.arc(s * 0.33, s * 0.69, 2.5 * scale, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.fillStyle = 'rgba(255,255,255,0.5)';
+      ctx.beginPath();
+      ctx.arc(s * 0.70, s * 0.66, 2 * scale, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    
+    function download(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    
+    // Draw all icons
+    ['c16', 'c48', 'c128'].forEach(id => {
+      drawIcon(document.getElementById(id));
+    });
+  </script>
+</body>
+</html>
