@@ -219,12 +219,33 @@ function executeAutomation(prompt, config) {
   const waitForImages = async (count, timeout = 180000) => {
     const start = Date.now();
     while (Date.now() - start < timeout) {
-      const progress = document.querySelectorAll('.dXpkuj, .sc-20f356bf-1');
+      // Check for policy violation - look for specific violation text
+      const allDXpkuj = document.querySelectorAll('.dXpkuj');
+      let hasViolation = false;
+      let hasProgress = false;
+      
+      allDXpkuj.forEach(el => {
+        const text = el.innerText || '';
+        if (text.includes('violate') || text.includes('policies')) {
+          hasViolation = true;
+        } else if (text.includes('%') || /^\d+%?$/.test(text.trim())) {
+          // This is a progress indicator (percentage)
+          hasProgress = true;
+        }
+      });
+      
+      if (hasViolation) {
+        return { success: false, reason: 'policy_violation' };
+      }
+      
       const imgs = document.querySelectorAll('img[src*="storage.googleapis.com"]');
-      if (!progress.length && imgs.length >= count) return true;
+      if (!hasProgress && imgs.length >= count) {
+        return { success: true };
+      }
+      
       await sleep(500);
     }
-    return false;
+    return { success: false, reason: 'timeout' };
   };
 
   const waitForToast = async (timeout = 120000) => {
@@ -359,7 +380,13 @@ function executeAutomation(prompt, config) {
       await sleep(delay);
 
       // 4. Wait for images
-      if (!await waitForImages(imageCount)) return { success: false, message: 'Timeout waiting for images' };
+      const waitResult = await waitForImages(imageCount);
+      if (!waitResult.success) {
+        if (waitResult.reason === 'policy_violation') {
+          return { success: false, message: 'Policy violation - skipped' };
+        }
+        return { success: false, message: 'Timeout waiting for images' };
+      }
       await sleep(delay);
 
       // 5. Download if enabled
@@ -440,9 +467,29 @@ function executeDownload(config) {
 
   return (async () => {
     try {
+      // Check for policy violation
+      const checkViolation = () => {
+        const allDXpkuj = document.querySelectorAll('.dXpkuj');
+        for (const el of allDXpkuj) {
+          const text = el.innerText || '';
+          if (text.includes('violate') || text.includes('policies')) {
+            return true;
+          }
+        }
+        return false;
+      };
+      
+      if (checkViolation()) {
+        return { success: false, message: 'Policy violation detected' };
+      }
+      
       // Wait for images
       let wait = 0;
       while (wait < 60) {
+        if (checkViolation()) {
+          return { success: false, message: 'Policy violation detected' };
+        }
+        
         const imgs = document.querySelectorAll('img[src*="storage.googleapis.com"]');
         if (imgs.length >= imageCount) break;
         await sleep(500);

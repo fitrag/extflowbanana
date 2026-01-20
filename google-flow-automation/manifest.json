@@ -1,14 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "Google Flow Automation",
+  "name": "MowardBanana",
   "version": "1.2.0",
-  "description": "Automasi generate image di Google Flow",
+  "description": "Automasi generate image di Google Flow - by MowardStudio",
+  "author": "MowardStudio",
+  "homepage_url": "https://mowardstudio.com",
   "permissions": ["activeTab", "scripting", "storage", "sidePanel"],
   "host_permissions": ["https://labs.google/*"],
   "side_panel": {
     "default_path": "sidepanel.html"
   },
   "action": {
+    "default_title": "MowardBanana - Google Flow Automation",
     "default_icon": {
       "16": "icon16.png",
       "48": "icon48.png",
